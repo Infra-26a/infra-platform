@@ -9,10 +9,8 @@ terraform {
   }
 }
 
-# Work only in the dev account
 provider "aws" {
-  region              = "us-east-1"
-  allowed_account_ids = ["740869215034"]
+  region = "us-east-1"
 
   default_tags {
     tags = {

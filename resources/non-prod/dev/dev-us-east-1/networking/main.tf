@@ -10,8 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region              = var.region
-  allowed_account_ids = [var.account_id] # stops if we are in the wrong account
+  region = var.region
 
   default_tags {
     tags = {
