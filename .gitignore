@@ -1,0 +1,45 @@
+# ---------- Terraform ----------
+# Downloaded providers and modules
+.terraform/
+
+# State files, can contain passwords
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Saved plans, can contain passwords
+*.tfplan
+tfplan
+plan.out
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Private values. Our normal terraform.tfvars files ARE committed
+secret.tfvars
+*.secret.tfvars
+*.local.tfvars
+
+# Terraform CLI config, can contain tokens
+.terraformrc
+terraform.rc
+
+
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+credentials
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
