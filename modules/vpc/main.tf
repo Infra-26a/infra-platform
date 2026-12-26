@@ -16,25 +16,25 @@ resource "aws_internet_gateway" "this" {
 
 # Public subnets: for load balancers that receive traffic from the internet
 resource "aws_subnet" "public" {
-  count = 3 # one subnet per Availability Zone
+  for_each = var.public_subnets # one subnet per Availability Zone
 
-  vpc_id                  = aws_vpc.this.id                      # puts the subnet in our VPC
-  cidr_block              = var.public_subnet_cidrs[count.index] # address range for this subnet
-  availability_zone       = var.azs[count.index]                 # zone where the subnet lives
-  map_public_ip_on_launch = true                                 # servers here get a public IP
+  vpc_id                  = aws_vpc.this.id # puts the subnet in our VPC
+  availability_zone       = each.key        # zone, for example "us-east-1a"
+  cidr_block              = each.value      # address range, for example "10.10.0.0/22"
+  map_public_ip_on_launch = true            # servers here get a public IP
 
-  tags = { Name = "${var.name}-public-${count.index + 1}" }
+  tags = { Name = "${var.name}-public-${each.key}" }
 }
 
 # Private subnets: for the backend and databases, not reachable from the internet
 resource "aws_subnet" "private" {
-  count = 3 # one subnet per Availability Zone
+  for_each = var.private_subnets # one subnet per Availability Zone
 
   vpc_id            = aws_vpc.this.id
-  cidr_block        = var.private_subnet_cidrs[count.index]
-  availability_zone = var.azs[count.index]
+  availability_zone = each.key
+  cidr_block        = each.value
 
-  tags = { Name = "${var.name}-private-${count.index + 1}" }
+  tags = { Name = "${var.name}-private-${each.key}" }
 }
 
 # Public route table: sends internet traffic to the Internet Gateway
@@ -58,16 +58,16 @@ resource "aws_route_table" "private" {
 
 # Connects each public subnet to the public route table
 resource "aws_route_table_association" "public" {
-  count = 3
+  for_each = aws_subnet.public # one association per public subnet
 
-  subnet_id      = aws_subnet.public[count.index].id
+  subnet_id      = each.value.id
   route_table_id = aws_route_table.public.id
 }
 
 # Connects each private subnet to the private route table
 resource "aws_route_table_association" "private" {
-  count = 3
+  for_each = aws_subnet.private # one association per private subnet
 
-  subnet_id      = aws_subnet.private[count.index].id
+  subnet_id      = each.value.id
   route_table_id = aws_route_table.private.id
 }

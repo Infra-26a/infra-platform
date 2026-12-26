@@ -26,9 +26,8 @@ provider "aws" {
 module "vpc" {
   source = "../../../../../modules/vpc" # five folders up, then into modules
 
-  name                 = "infra-${var.environment}" # becomes "infra-dev"
-  vpc_cidr             = var.vpc_cidr
-  azs                  = var.azs
-  public_subnet_cidrs  = var.public_subnet_cidrs
-  private_subnet_cidrs = var.private_subnet_cidrs
+  name            = "infra-${var.environment}" # becomes "infra-dev"
+  vpc_cidr        = var.vpc_cidr
+  public_subnets  = var.public_subnets
+  private_subnets = var.private_subnets
 }

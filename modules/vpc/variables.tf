@@ -8,17 +8,12 @@ variable "vpc_cidr" {
   type = string
 }
 
-# Three Availability Zones, so the network survives one zone failing
-variable "azs" {
-  type = list(string)
+# Public subnets: Availability Zone => address range
+variable "public_subnets" {
+  type = map(string)
 }
 
-# Address ranges for public subnets, one per zone
-variable "public_subnet_cidrs" {
-  type = list(string)
-}
-
-# Address ranges for private subnets, one per zone
-variable "private_subnet_cidrs" {
-  type = list(string)
+# Private subnets: Availability Zone => address range
+variable "private_subnets" {
+  type = map(string)
 }

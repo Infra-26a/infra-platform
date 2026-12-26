@@ -5,10 +5,10 @@ output "vpc_id" {
 
 # IDs of all three public subnets
 output "public_subnet_ids" {
-  value = aws_subnet.public[*].id
+  value = values(aws_subnet.public)[*].id
 }
 
 # IDs of all three private subnets
 output "private_subnet_ids" {
-  value = aws_subnet.private[*].id
+  value = values(aws_subnet.private)[*].id
 }
