@@ -10,9 +10,9 @@ public_subnets = {
   "us-east-1c" = "10.10.103.0/24"
 }
 
-# Private subnets: 10.10.201, 202, 203
+# Private subnets: 10.10.201, 202, 204
 private_subnets = {
   "us-east-1a" = "10.10.201.0/24"
   "us-east-1b" = "10.10.202.0/24"
-  "us-east-1c" = "10.10.203.0/24"
+  "us-east-1c" = "10.10.204.0/24"
 }
