@@ -12,5 +12,5 @@ public_subnets = {
 private_subnets = {
   "us-east-1a" = "10.10.32.0/19"
   "us-east-1b" = "10.10.64.0/19"
-  "us-east-1c" = "10.10.96.0/19"
+  "us-east-1d" = "10.10.96.0/19"
 }
