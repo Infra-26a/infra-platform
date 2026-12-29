@@ -60,3 +60,30 @@ jobs:
       # 5. Show what would change
       - run: terraform init
       - run: terraform plan -lock=false # the role is read only, so it cannot create a lock
+
+  # Job 3: provide one stable required check for every pull request.
+  plan-gate:
+    name: plan
+    needs: [changes, plan]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify plan result
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          FOLDERS: ${{ needs.changes.outputs.folders }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+        run: |
+          if [[ "$CHANGES_RESULT" != "success" || -z "$FOLDERS" ]]; then
+            echo "Changed-folder detection did not succeed."
+            exit 1
+          fi
+          if [[ "$FOLDERS" == "[]" && "$PLAN_RESULT" == "skipped" ]]; then
+            echo "No Terraform changes; no plan required."
+          elif [[ "$FOLDERS" != "[]" && "$PLAN_RESULT" == "success" ]]; then
+            echo "All Terraform plans succeeded."
+          else
+            echo "Unexpected or unsuccessful Terraform plan result: $PLAN_RESULT"
+            exit 1
+          fi
