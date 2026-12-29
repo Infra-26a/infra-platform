@@ -17,3 +17,26 @@ variable "cluster_subnet_ids" {
 variable "admin_role_arns" {
   type = list(string)
 }
+# Size of each worker node server, for example "t3.medium"
+variable "instance_type" {
+  type = string
+}
+# Subnets where the worker nodes run
+variable "node_subnet_ids" {
+  type = list(string)
+}
+
+# Fewest worker nodes
+variable "min_size" {
+  type = number
+}
+
+# Worker nodes to start with
+variable "desired_size" {
+  type = number
+}
+
+# Most worker nodes
+variable "max_size" {
+  type = number
+}

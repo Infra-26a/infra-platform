@@ -54,4 +54,10 @@ module "eks" {
 
   cluster_subnet_ids = data.terraform_remote_state.networking.outputs.private_subnet_ids
   admin_role_arns    = tolist(data.aws_iam_roles.team_admin.arns)
+
+  node_subnet_ids = slice(data.terraform_remote_state.networking.outputs.public_subnet_ids, 0, 2) # two of our three zones
+  instance_type   = var.instance_type
+  min_size        = var.min_size
+  desired_size    = var.desired_size
+  max_size        = var.max_size
 }
