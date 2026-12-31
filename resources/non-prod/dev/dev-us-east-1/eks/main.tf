@@ -49,7 +49,7 @@ data "aws_iam_roles" "team_admin" {
 module "eks" {
   source = "../../../../../modules/eks" # five folders up, then into modules
 
-  name               = "infra-${var.environment}-eks" # becomes "infra-dev-eks"
+  name               = "${var.environment}-eks-${var.region}" # becomes "dev-eks-us-east-1"
   kubernetes_version = var.kubernetes_version
 
   cluster_subnet_ids = data.terraform_remote_state.networking.outputs.private_subnet_ids
