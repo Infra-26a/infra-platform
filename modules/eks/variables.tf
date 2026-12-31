@@ -1,4 +1,4 @@
-# Cluster name, for example "infra-dev-eks"
+# Cluster name, for example "dev-eks-us-east-1"
 variable "name" {
   type = string
 }
